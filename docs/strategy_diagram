@@ -1,0 +1,8 @@
+digraph strategy_diagram {
+
+// Strategy relationships
+EstrategiaAnalisis <|-- EstrategiaAnalisisTemperatura
+EstrategiaAnalisis <|-- EstrategiaAnalisisVibracion
+EstrategiaAnalisis <|-- EstrategiaAnalisisEnergia
+NotificadorAlertas ..> EstrategiaAnalisis : uses
+}

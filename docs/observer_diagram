@@ -1,0 +1,9 @@
+digraph observer_diagram {
+
+// Observer relationships
+NotificadorAlertas "1" o-- "*" ObservadorAlerta : manages
+ObservadorAlerta <|-- NotificadorEmail
+ObservadorAlerta <|-- NotificadorSMS
+ObservadorAlerta <|-- NotificadorDashboard
+ObservadorAlerta <|-- RegistradorLogs
+}

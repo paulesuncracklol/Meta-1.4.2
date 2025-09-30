@@ -1,0 +1,45 @@
+digraph class_diagram {
+
+// Simple class diagram
+class GestorSensores {
+  - instancia: GestorSensores
+  - sensores: Map<String, Sensor>
+  + obtenerInstancia(): GestorSensores
+  + registrarSensor(sensor:Sensor)
+  + actualizarValorSensor(id:String, valor:double)
+  + obtenerSensoresPorTipo(tipo:String): List<Sensor>
+  + obtenerEstadisticas(): Map<String,Object>
+}
+class Sensor {
+  - id: String
+  - tipo: String
+  - valor: double
+  - ubicacion: String
+  - ultimaActualizacion: Date
+  + getId(): String
+  + getValor(): double
+}
+class NotificadorAlertas {
+  - instancia: NotificadorAlertas
+  - observadores: List<ObservadorAlerta>
+  - estrategia: EstrategiaAnalisis
+  + obtenerInstancia(): NotificadorAlertas
+  + registrarObservador(o:ObservadorAlerta)
+  + verificarYNotificar(sensor:Sensor)
+  + establecerEstrategiaAnalisis(e:EstrategiaAnalisis)
+}
+class EstrategiaAnalisis <<interface>>
+class Alerta {
+  - idSensor: String
+  - mensaje: String
+  - nivel: NivelAlerta
+  - fechaHora: Date
+}
+GestorSensores -- Sensor
+NotificadorAlertas -- Alerta
+EstrategiaAnalisis <|-- EstrategiaAnalisisTemperatura
+EstrategiaAnalisis <|-- EstrategiaAnalisisVibracion
+EstrategiaAnalisis <|-- EstrategiaAnalisisEnergia
+NotificadorAlertas ..> EstrategiaAnalisis
+NotificadorAlertas ..> ObservadorAlerta
+}
